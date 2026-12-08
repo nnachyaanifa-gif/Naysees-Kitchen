@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Naysee's Kitchen</title>
+<style>
+:root{--pink:#f4a9c8;--deep:#a94f78;--cream:#fff8ef;--ink:#583c4a;--mint:#b8d9c7}
+*{box-sizing:border-box}body{margin:0;background:#fbe5ef;color:var(--ink);font-family:system-ui,Arial;overflow:hidden}
+#game{width:100vw;height:100dvh;display:flex;flex-direction:column;background:linear-gradient(135deg,#ffe9f1,#fff6e9)}
+header{height:54px;display:flex;align-items:center;justify-content:space-between;padding:7px 14px;background:#fff9f5;border-bottom:2px solid #f5c6d8;gap:8px}
+.brand{font-weight:900;color:var(--deep);letter-spacing:.5px;font-size:clamp(15px,2.5vw,23px)}.stats{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;font-size:clamp(10px,1.5vw,14px)}
+.pill{background:#ffe2ed;border:1px solid #f2b8cf;border-radius:20px;padding:5px 9px;font-weight:700}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1.55fr 1fr;gap:10px;padding:10px}
+.scene{position:relative;border:3px solid #e9abc5;border-radius:18px;background:#fff4e9;overflow:hidden;min-height:0}
+.wall{position:absolute;inset:0 0 35% 0;background:repeating-linear-gradient(90deg,#ffe9f0 0 72px,#fff2f5 72px 144px)}
+.floor{position:absolute;bottom:0;height:37%;width:100%;background:repeating-linear-gradient(0deg,#eec9b5 0 35px,#f4d9c9 35px 70px)}
+.window{position:absolute;top:9%;left:7%;width:24%;height:35%;border:7px solid #fff;border-radius:12px;background:linear-gradient(#bfe4e8 0 60%,#d5edce 60%);box-shadow:0 3px 8px #b77a9b55}
+.sign{position:absolute;top:7%;right:7%;background:#fff9f3;border:2px solid #eeb2ca;border-radius:12px;padding:8px 13px;font-weight:900;color:#bd638c}
+.counter{position:absolute;bottom:32%;left:8%;width:35%;height:15%;background:#c78c78;border:5px solid #fff0e8;border-radius:10px;box-shadow:0 7px #a96e65}
+.counter:after{content:"CASHIER";position:absolute;inset:25% 0;text-align:center;color:white;font-size:clamp(9px,1.5vw,14px);font-weight:900}
+.table{position:absolute;bottom:22%;width:17%;height:8%;background:#d99a86;border:4px solid #fff0e8;border-radius:50%;box-shadow:0 5px #b77b70}
+.t1{left:52%}.t2{left:76%;bottom:37%}.chair{position:absolute;width:7%;height:6%;background:#f6b6ce;border:3px solid white;border-radius:8px;bottom:17%}.c1{left:56%}.c2{left:67%}.c3{left:80%;bottom:32%}
+.plant{position:absolute;bottom:35%;left:2%;font-size:clamp(22px,4vw,42px)}.lamp{position:absolute;top:0;left:47%;font-size:clamp(20px,3vw,34px)}
+.customer{position:absolute;bottom:38%;left:43%;font-size:clamp(24px,4vw,42px);filter:drop-shadow(0 3px 2px #9b6b7b55);animation:bob 1.4s infinite ease-in-out}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.side{display:flex;flex-direction:column;gap:8px;min-height:0}
+.panel{background:#fffaf6;border:2px solid #f0bfd1;border-radius:15px;padding:10px;overflow:auto}
+h2{font-size:clamp(13px,2vw,19px);margin:0 0 7px;color:#ae5d82}
+p{font-size:clamp(10px,1.45vw,13px);margin:4px 0;line-height:1.35}
+button{border:0;border-radius:12px;padding:9px 10px;background:#e98fb4;color:#fff;font-weight:800;font-size:clamp(10px,1.4vw,13px);cursor:pointer;box-shadow:0 3px #c56e94}
+button:disabled{opacity:.45;cursor:not-allowed}button.secondary{background:#a8cdb8;box-shadow:0 3px #78a68c;color:#254b3b}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.menurow{display:flex;justify-content:space-between;gap:5px;padding:5px 0;border-bottom:1px dashed #efcada;font-size:clamp(10px,1.4vw,13px)}
+footer{height:39px;background:#fff9f5;border-top:2px solid #f5c6d8;padding:6px 12px;font-size:clamp(9px,1.3vw,12px);display:flex;justify-content:space-between;gap:8px}
+#toast{position:absolute;left:50%;top:65px;transform:translateX(-50%);background:#70485c;color:white;border-radius:20px;padding:8px 14px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:5}
+#toast.show{opacity:1}
+@media(max-width:650px){main{grid-template-columns:1.2fr 1fr;padding:6px;gap:6px}.panel{padding:7px}header{padding:5px 8px}.pill{padding:4px 6px}}
+</style></head>
+<body><div id="game">
+<header><div class="brand">♡ NAYSEE'S KITCHEN ♡</div><div class="stats"><span class="pill" id="day">DAY 1 · 10:00</span><span class="pill" id="money">Rp5.000.000</span><span class="pill" id="rating">☆ New</span></div></header>
+<main>
+<section class="scene" aria-label="Restoran 2D"><div class="wall"></div><div class="floor"></div><div class="window"></div><div class="sign">NAYSEE'S<br>KITCHEN ♡</div><div class="lamp">🌸</div><div class="plant">🪴</div><div class="counter"></div><div class="table t1"></div><div class="table t2"></div><div class="chair c1"></div><div class="chair c2"></div><div class="chair c3"></div><div class="customer" id="customer">🧍🏻‍♀️</div><div id="toast"></div></section>
+<aside class="side">
+<div class="panel"><h2>♡ Ringkasan Restoran</h2><p id="status">Restoran baru saja dibuka. Sambut pelanggan pertamamu!</p><p>👥 Pelanggan hari ini: <b id="customers">0</b></p><p>📦 Porsi tersisa: <b id="stock">35</b></p><p>⭐ Rating: <b id="rating2">Belum ada</b></p></div>
+<div class="panel"><h2>🍽️ Menu Hari Ini</h2><div class="menurow"><span id="dish">Nasi Ayam</span><b id="price">Rp25.000</b></div><div class="menurow"><span>Stok awal</span><b>35 porsi</b></div><p id="recipe">Paket Nusantara · menu pilihan owner.</p></div>
+<div class="panel"><h2>🧾 Aksi Pemilik</h2><div class="actions">
+<button id="serve">Layani pelanggan</button><button class="secondary" id="restock">Beli stok · Rp300rb</button>
+<button class="secondary" id="upgrade">Dekorasi · Rp250rb</button><button id="next">Tutup hari</button>
+</div><p id="staff">Pegawai: 0 · Kamu mengurus restoran sendiri.</p></div>
+<div class="panel"><h2>📒 Catatan</h2><p id="log">10:00 — Naysee's Kitchen resmi dibuka!</p></div>
+</aside></main>
+<footer><span>Pastel Shoujo Restaurant Sim · v1.0</span><span>Autosave aktif di perangkat ini</span></footer></div>
+<script>
+const $=id=>document.getElementById(id);
+let s=JSON.parse(localStorage.getItem('naysee-save')||'null')||{money:5000000,day:1,hour:10,customers:0,stock:35,sales:0,rating:0,staff:0,upgrade:0,logs:["10:00 — Naysee's Kitchen resmi dibuka!"]};
+const money=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+function save(){localStorage.setItem('naysee-save',JSON.stringify(s));render()}
+function note(t){s.logs.unshift(`${String(s.hour).padStart(2,'0')}:00 — ${t}`);s.logs=s.logs.slice(0,5);$('log').innerHTML=s.logs.join('<br>')}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1600)}
+function render(){
+$('money').textContent=money(s.money);$('day').textContent=`DAY ${s.day} · ${String(s.hour).padStart(2,'0')}:00`;$('customers').textContent=s.customers;$('stock').textContent=s.stock;
+$('rating').textContent=s.rating?`⭐ ${s.rating.toFixed(1)}`:'☆ New';$('rating2').textContent=s.rating?s.rating.toFixed(1)+'/5':'Belum ada';
+$('staff').textContent=`Pegawai: ${s.staff} · ${s.staff?'Tim siap membantu.':'Kamu mengurus restoran sendiri.'}`;
+$('status').textContent=s.hour>=21?'Restoran hampir tutup.': 'Restoran beroperasi. Layani pelanggan untuk mendapat pemasukan.';
+$('customer').textContent=s.hour>=21?'🌙':s.customers%3===0?'🧍🏻‍♀️':s.customers%3===1?'🧍🏻':'🧍🏽‍♀️';
+$('log').innerHTML=s.logs.join('<br>');
+}
+$('serve').onclick=()=>{
+ if(s.hour>=21){toast('Restoran sudah tutup hari ini.');return}
+ if(s.stock<1){toast('Stok habis! Beli bahan dulu.');return}
+ let n=1+Math.floor(Math.random()*3),served=Math.min(n,s.stock),income=served*25000;
+ s.stock-=served;s.customers+=served;s.sales+=income;s.money+=income;s.hour=Math.min(21,s.hour+1);
+ s.rating=Math.min(5,+(s.rating+(Math.random()*.25+.05)).toFixed(1));
+ note(`${served} pelanggan dilayani. Pemasukan ${money(income)}.`);toast(`Pesanan selesai! +${money(income)}`);save();
+};
+$('restock').onclick=()=>{if(s.money<300000){toast('Uang tidak cukup.');return}s.money-=300000;s.stock+=30;note('Membeli 30 porsi bahan baku seharga Rp300.000.');save();toast('Stok bertambah 30 porsi.')};
+$('upgrade').onclick=()=>{if(s.upgrade){toast('Dekorasi ini sudah dibeli.');return}if(s.money<250000){toast('Uang tidak cukup.');return}s.money-=250000;s.upgrade=1;note('Membeli dekorasi bunga dan lampu baru.');toast('Restoran makin cantik!');save()};
+$('next').onclick=()=>{if(s.hour<21){if(!confirm('Tutup restoran sekarang?'))return}let wage=s.staff*50000;s.money-=wage;s.day++;s.hour=10;s.customers=0;s.sales=0;s.stock=Math.max(0,s.stock);note(`Hari baru dimulai. Biaya operasional pegawai ${money(wage)}.`);save();toast('Selamat datang di hari baru!')};
+render();
+</script></body></html>
